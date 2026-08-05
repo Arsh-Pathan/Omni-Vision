@@ -47,6 +47,11 @@ from omnivision.effects.distort import (
     tunnel_warp,
     wave_columns,
 )
+from omnivision.effects.hand_tracker import (
+    HandPosition,
+    detect_hands,
+    draw_hand_energy_rings,
+)
 from omnivision.effects.geometry import (
     ascii_art,
     contour_lines,

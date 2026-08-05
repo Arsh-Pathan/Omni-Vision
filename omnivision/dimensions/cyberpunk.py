@@ -14,6 +14,7 @@ from omnivision.effects import (
     color_grade,
     scanlines,
 )
+from omnivision.effects.hand_tracker import detect_hands, draw_hand_energy_rings
 from omnivision.utils.image import adjust_saturation, ensure_bgr, to_gray, to_uint8, vignette
 from omnivision.utils.types import Frame
 
@@ -79,6 +80,18 @@ class CyberpunkDimension(Dimension):
 
         if self._scanlines > 0:
             graded = scanlines(graded, strength=self._scanlines, thickness=2)
+
+        # Hand gesture interaction overlay
+        hands = detect_hands(bgr)
+        if hands:
+            graded = draw_hand_energy_rings(
+                graded,
+                hands,
+                elapsed,
+                color=(255, 230, 0),
+                secondary_color=(255, 0, 215),
+            )
+
         return vignette(graded, 0.35)
 
     def _add_neon_rim(self, frame: Frame, elapsed: float) -> Frame:

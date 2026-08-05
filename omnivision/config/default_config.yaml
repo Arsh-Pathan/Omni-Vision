@@ -25,7 +25,7 @@ camera:
 display:
   window_name: OmniVision
   fullscreen: true
-  show_ui: true
+  show_ui: false
   ui_scale: 1.0
   show_fps: true
   show_timer: true
@@ -59,7 +59,7 @@ dimensions:
 
 transition:
   duration: 1.5                # seconds for the cinematic wipe
-  announce_duration: 2.0       # seconds the "Entering..." card is held
+  announce_duration: 0.0       # 0 = disable "Entering..." announcement card
   random_order: true
 
   # Leave empty to draw from every registered transition, or pin a subset:

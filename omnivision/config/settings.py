@@ -88,7 +88,7 @@ class DisplayConfig:
 
     window_name: str = "OmniVision"
     fullscreen: bool = True
-    show_ui: bool = True
+    show_ui: bool = False
     #: Render the HUD at a fixed scale independent of frame size.
     ui_scale: float = 1.0
     #: Show the FPS counter in the HUD.
@@ -106,7 +106,7 @@ class TransitionConfig:
     #: Seconds a transition takes from start to finish.
     duration: float = 1.5
     #: Seconds the "Entering... <Dimension>" card is shown before the wipe.
-    announce_duration: float = 2.0
+    announce_duration: float = 0.0
     #: Transition names to draw from; empty means "all registered transitions".
     enabled: tuple[str, ...] = ()
     #: Pick randomly from ``enabled`` instead of cycling in order.

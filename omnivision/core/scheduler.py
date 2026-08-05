@@ -173,6 +173,13 @@ class Scheduler:
         """Configured dwell time in seconds."""
         return self._dimension_duration
 
+    def adjust_speed(self, delta: float) -> float:
+        """Adjust the base dimension dwell duration by delta seconds (clamped in [0.4, 15.0])."""
+        new_dur = float(np.clip(self._dimension_duration + delta, 0.4, 15.0))
+        self._dimension_duration = new_dur
+        logger.info("Dimension duration set to %.2fs", new_dur)
+        return new_dur
+
     @property
     def switch_count(self) -> int:
         """Dimension switches completed since start, automatic or manual."""

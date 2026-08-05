@@ -497,6 +497,18 @@ class OmniVisionApp:
         elif command is Key.SCREENSHOT:
             self._save_screenshot()
 
+        elif command is Key.SPEED_UP:
+            new_dur = self._scheduler.adjust_speed(-0.3)
+            self._show_toast(f"SPEED: FASTER ({new_dur:.1f}s)")
+
+        elif command is Key.SPEED_DOWN:
+            new_dur = self._scheduler.adjust_speed(0.4)
+            self._show_toast(f"SPEED: SLOWER ({new_dur:.1f}s)")
+
+        elif command is Key.SPEED_RESET:
+            new_dur = self._scheduler.adjust_speed(1.2 - self._scheduler.dimension_duration)
+            self._show_toast(f"SPEED: RESET ({new_dur:.1f}s)")
+
     def _show_toast(self, message: str, *, duration: float = 1.6) -> None:
         """Display a transient HUD message."""
         self._toast = message

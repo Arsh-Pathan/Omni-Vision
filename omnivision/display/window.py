@@ -34,6 +34,9 @@ class Key(str, Enum):
     FULLSCREEN = "fullscreen"
     TOGGLE_UI = "toggle_ui"
     SCREENSHOT = "screenshot"
+    SPEED_UP = "speed_up"
+    SPEED_DOWN = "speed_down"
+    SPEED_RESET = "speed_reset"
 
 
 #: Key code -> command. Both cases are mapped so Caps Lock does not break input.
@@ -58,6 +61,11 @@ _KEY_MAP: dict[int, Key] = {
     ord("H"): Key.TOGGLE_UI,
     ord("s"): Key.SCREENSHOT,
     ord("S"): Key.SCREENSHOT,
+    ord("+"): Key.SPEED_UP,
+    ord("="): Key.SPEED_UP,
+    ord("-"): Key.SPEED_DOWN,
+    ord("_"): Key.SPEED_DOWN,
+    ord("0"): Key.SPEED_RESET,
 }
 
 

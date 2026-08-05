@@ -53,36 +53,44 @@ def detect_hands(frame: Frame, min_area: int = 1200) -> list[HandPosition]:
     contours, _ = cv2.findContours(skin_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
 
     hands: list[HandPosition] = []
-    max_area = (width * height) * 0.45  # Ignore full body/background blobs
+    # Strict max area (15% of screen) to exclude full body, torso or background blobs
+    max_area = int((width * height) * 0.15)
 
     for cnt in contours:
         area = cv2.contourArea(cnt)
         if min_area <= area <= max_area:
-            (cx, cy), radius = cv2.minEnclosingCircle(cnt)
-            center = (int(cx), int(cy))
-            rad = max(10, int(radius))
-
-            # Convex hull to find fingertips
+            x, y, w, h = cv2.boundingRect(cnt)
+            aspect_ratio = float(w) / max(1, float(h))
             hull = cv2.convexHull(cnt, returnPoints=True)
-            fingertips: list[tuple[int, int]] = []
-            if hull is not None and len(hull) > 0:
-                for pt in hull:
-                    px, py = pt[0]
-                    # Fingertips are points above or around the upper portion of the hand
-                    if py < cy + rad * 0.3:
-                        fingertips.append((int(px), int(py)))
+            hull_area = cv2.contourArea(hull) if hull is not None and len(hull) > 0 else area
+            solidity = area / max(1.0, hull_area)
 
-            # Subsample fingertips to keep unique points
-            unique_tips: list[tuple[int, int]] = []
-            for tip in fingertips:
-                if not any(math.hypot(tip[0] - u[0], tip[1] - u[1]) < 25 for u in unique_tips):
-                    unique_tips.append(tip)
+            # Strict hand shape checks: ignore torso/body blobs
+            if 0.3 <= aspect_ratio <= 3.0 and 0.25 <= solidity <= 0.92:
+                (cx, cy), radius = cv2.minEnclosingCircle(cnt)
+                center = (int(cx), int(cy))
+                rad = max(10, int(radius))
 
-            hands.append(HandPosition(center=center, radius=rad, fingertips=unique_tips[:5]))
+                # Convex hull to find fingertips
+                fingertips: list[tuple[int, int]] = []
+                if hull is not None and len(hull) > 0:
+                    for pt in hull:
+                        px, py = pt[0]
+                        # Fingertips are points above or around the upper portion of the hand
+                        if py < cy + rad * 0.35:
+                            fingertips.append((int(px), int(py)))
 
-    # Keep at most top 3 largest detected hands
+                # Subsample fingertips to keep unique points
+                unique_tips: list[tuple[int, int]] = []
+                for tip in fingertips:
+                    if not any(math.hypot(tip[0] - u[0], tip[1] - u[1]) < 25 for u in unique_tips):
+                        unique_tips.append(tip)
+
+                hands.append(HandPosition(center=center, radius=rad, fingertips=unique_tips[:5]))
+
+    # Keep at most top 2 largest detected hands
     hands.sort(key=lambda h: h.radius, reverse=True)
-    return hands[:3]
+    return hands[:2]
 
 
 def draw_hand_energy_rings(

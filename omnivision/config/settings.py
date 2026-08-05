@@ -26,7 +26,9 @@ except ModuleNotFoundError:  # pragma: no cover - optional dependency
     yaml = None  # type: ignore[assignment]
 
 #: Location searched for a config file when none is given explicitly.
-DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent / "default_config.yaml"
+_root_config = Path(__file__).resolve().parents[2] / "configs" / "default_config.yaml"
+_pkg_config = Path(__file__).resolve().parent / "default_config.yaml"
+DEFAULT_CONFIG_PATH = _root_config if _root_config.exists() else _pkg_config
 
 #: Environment variable prefix for scalar overrides, e.g. ``OMNIVISION_CAMERA_INDEX``.
 ENV_PREFIX = "OMNIVISION_"

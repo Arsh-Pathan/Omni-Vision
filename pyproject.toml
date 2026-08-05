@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omnivision"
+version = "1.0.0"
+description = "Real-Time AI & Computer Vision Engine for Multidimensional Video Effects"
+readme = "README.md"
+authors = [
+    { name = "OmniVision Team" }
+]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.22.0",
+    "opencv-python>=4.8.0",
+    "pyyaml>=6.0"
+]
+
+[project.scripts]
+omnivision = "main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"

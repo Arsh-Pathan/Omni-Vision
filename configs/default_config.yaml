@@ -1,0 +1,76 @@
+# ===========================================================================
+# OmniVision Configuration File
+# ---------------------------------------------------------------------------
+# Located in root /configs/default_config.yaml
+# ===========================================================================
+
+camera:
+  index: 0
+  resolution: 2560x1440
+  target_fps: 30
+  mirror: true
+  backend: auto
+  buffer_size: 1
+  reconnect_delay: 2.0
+  max_reconnect_attempts: 0
+
+display:
+  window_name: OmniVision
+  fullscreen: true
+  show_ui: false
+  ui_scale: 1.0
+  show_fps: true
+  show_timer: true
+  show_camera_status: true
+  fps_smoothing: 30
+
+dimensions:
+  duration: 1.2
+  random_order: false
+  start_with: null
+  enabled: []
+  disabled: []
+  options:
+    pixel_art:
+      pixel_size: 8
+      palette_colors: 24
+    vhs:
+      scanline_strength: 0.35
+    cyberpunk:
+      glow_strength: 0.55
+
+transition:
+  duration: 0.2
+  announce_duration: 0.0
+  random_order: true
+  enabled: []
+
+gpu:
+  enabled: true
+  device: auto
+  half_precision: true
+  use_opencl: true
+  onnx_providers:
+    - CUDAExecutionProvider
+    - CoreMLExecutionProvider
+    - DmlExecutionProvider
+    - CPUExecutionProvider
+
+performance:
+  frame_budget_ms: 250.0
+  max_dimension_errors: 3
+  processing_scale: 1.0
+  async_model_loading: true
+
+models:
+  directory: assets/models
+  allow_download: false
+  load_timeout: 60.0
+
+logging:
+  level: INFO
+  file: logs/omnivision.log
+  console: true
+  fps_log_interval: 10.0
+  max_bytes: 5242880
+  backup_count: 3

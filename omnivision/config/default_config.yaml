@@ -1,0 +1,97 @@
+# ===========================================================================
+# OmniVision configuration
+# ---------------------------------------------------------------------------
+# Every value below is optional -- delete a key to fall back to the built-in
+# default. Scalars can also be overridden by environment variables using the
+# pattern OMNIVISION_<SECTION>_<FIELD>, e.g.:
+#
+#   OMNIVISION_CAMERA_INDEX=1
+#   OMNIVISION_DISPLAY_FULLSCREEN=false
+#   OMNIVISION_DIMENSIONS_DURATION=10
+#
+# CLI flags (see `python main.py --help`) take precedence over both.
+# ===========================================================================
+
+camera:
+  index: 0                     # 0 is the default/built-in webcam
+  resolution: 1280x720         # also accepts {width: 1280, height: 720} or [1280, 720]
+  target_fps: 30
+  mirror: true                 # flip horizontally so it behaves like a real mirror
+  backend: auto                # auto | dshow | msmf | v4l2 | avfoundation
+  buffer_size: 1               # keep at 1 for lowest latency
+  reconnect_delay: 2.0         # seconds between reconnect attempts
+  max_reconnect_attempts: 0    # 0 = retry forever
+
+display:
+  window_name: OmniVision
+  fullscreen: true
+  show_ui: true
+  ui_scale: 1.0
+  show_fps: true
+  show_timer: true
+  show_camera_status: true
+  fps_smoothing: 30            # rolling window, in frames
+
+dimensions:
+  duration: 10.0               # seconds spent in each dimension
+  random_order: false          # false = sequential loop, true = shuffle
+  start_with: null             # e.g. "cyberpunk" to always boot into that one
+
+  # Leave `enabled` empty to run every dimension that is discovered on disk.
+  # Populate it to pin an explicit order/subset, e.g.:
+  #   enabled: [original, cyberpunk, thermal_vision, oil_painting]
+  enabled: []
+
+  # Slugs listed here are skipped even when `enabled` is empty. Handy for
+  # muting a dimension that is too slow on a given machine.
+  disabled: []
+
+  # Per-dimension tuning. Keys are dimension slugs; the inner mapping is passed
+  # to that dimension's `configure()` hook and is validated by the dimension.
+  options:
+    pixel_art:
+      pixel_size: 8
+      palette_colors: 24
+    vhs:
+      scanline_strength: 0.35
+    cyberpunk:
+      glow_strength: 0.55
+
+transition:
+  duration: 1.5                # seconds for the cinematic wipe
+  announce_duration: 2.0       # seconds the "Entering..." card is held
+  random_order: true
+
+  # Leave empty to draw from every registered transition, or pin a subset:
+  #   enabled: [fade, white_flash, portal_glow, rgb_glitch]
+  enabled: []
+
+gpu:
+  enabled: true
+  device: auto                 # auto | cuda | mps | cpu
+  half_precision: true         # FP16 on CUDA when supported
+  use_opencl: true             # OpenCV T-API acceleration for classical filters
+  onnx_providers:
+    - CUDAExecutionProvider
+    - CoreMLExecutionProvider
+    - DmlExecutionProvider
+    - CPUExecutionProvider
+
+performance:
+  frame_budget_ms: 250.0       # a dimension slower than this gets disabled
+  max_dimension_errors: 3      # consecutive failures before permanent skip
+  processing_scale: 1.0        # <1.0 processes smaller then upscales (faster)
+  async_model_loading: true
+
+models:
+  directory: assets/models
+  allow_download: false        # set true to let OmniVision fetch weights
+  load_timeout: 60.0
+
+logging:
+  level: INFO                  # DEBUG | INFO | WARNING | ERROR
+  file: logs/omnivision.log    # null disables file logging
+  console: true
+  fps_log_interval: 10.0       # seconds between FPS samples; 0 disables
+  max_bytes: 5242880
+  backup_count: 3

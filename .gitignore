@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+env/
+
+# Logs & Screenshots
+logs/
+screenshots/
+*.log
+test_out.png
+
+# Assets & Models
+assets/models/*.t7
+assets/models/*.onnx
+assets/models/*.pth
+
+# IDE & Editor settings
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db

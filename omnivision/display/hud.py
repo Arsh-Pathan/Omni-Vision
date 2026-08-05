@@ -227,29 +227,31 @@ class HudRenderer:
             cursor += text_width + gap
 
     def _draw_toast(self, frame: Frame, state: HudState, base: float) -> None:
-        """Centre-bottom transient message, fading out as it expires."""
+        """Bottom-left transient dimension notification, fading out as it expires."""
         height, width = frame.shape[:2]
-        scale = 0.62 * base
+        margin = int(24 * base)
+        scale = 0.65 * base
         # Fade over the last half second so it does not blink out abruptly.
         alpha = float(np.clip(state.toast_remaining / 0.5, 0.0, 1.0))
 
-        metrics = measure_text(state.toast, scale, 1, FONT)
-        panel_w = metrics.width + int(52 * base)
-        panel_h = int(46 * base)
-        left = (width - panel_w) // 2
-        top = height - int(150 * base)
+        metrics = measure_text(state.toast, scale, 2, FONT_BOLD)
+        panel_w = metrics.width + int(48 * base)
+        panel_h = int(44 * base)
+        left = margin
+        top = height - margin - panel_h
 
         draw_panel(
             frame, (left, top), (left + panel_w, top + panel_h),
-            alpha=0.55 * alpha, radius=int(20 * base),
+            alpha=0.65 * alpha, radius=int(10 * base), border_color=ACCENT, border_alpha=0.4 * alpha,
         )
         draw_text(
             frame,
             state.toast,
-            (width // 2, top + panel_h // 2 + int(6 * base)),
+            (left + int(24 * base), top + panel_h // 2 + int(6 * base)),
             scale=scale,
             color=WHITE,
-            center=True,
+            thickness=2,
+            font=FONT_BOLD,
             alpha=alpha,
         )
 

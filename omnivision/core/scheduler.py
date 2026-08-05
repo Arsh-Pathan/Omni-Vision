@@ -109,12 +109,12 @@ class Scheduler:
         self._rng = rng or random.Random()
 
         self._index = start_index % len(self._dimensions)
+        #: History of recent indices, so random mode does not repeat immediately.
+        self._recent: list[int] = [self._index]
         self._next_index = self._pick_next_index()
         self._phase = Phase.ACTIVE
         self._clock = Stopwatch()
         self._transition: Transition | None = None
-        #: History of recent indices, so random mode does not repeat immediately.
-        self._recent: list[int] = [self._index]
 
         #: Total completed dimension switches, for session reporting.
         self._switch_count = 0

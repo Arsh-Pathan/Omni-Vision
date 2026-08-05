@@ -33,8 +33,8 @@ display:
   fps_smoothing: 30            # rolling window, in frames
 
 dimensions:
-  duration: 10.0               # seconds spent in each dimension
-  random_order: false          # false = sequential loop, true = shuffle
+  duration: 4.0                # seconds spent in each dimension
+  random_order: true           # true = random dimension rotation order
   start_with: null             # e.g. "cyberpunk" to always boot into that one
 
   # Leave `enabled` empty to run every dimension that is discovered on disk.
@@ -58,7 +58,7 @@ dimensions:
       glow_strength: 0.55
 
 transition:
-  duration: 1.5                # seconds for the cinematic wipe
+  duration: 0.8                # seconds for the fast cinematic wipe
   announce_duration: 0.0       # 0 = disable "Entering..." announcement card
   random_order: true
 

@@ -132,6 +132,7 @@ class OmniVisionApp:
         #: Transient HUD message and its expiry.
         self._toast = ""
         self._toast_until = 0.0
+        self._active_dimension_slug = ""
         #: Wall-clock of the last periodic FPS log.
         self._last_fps_log = time.perf_counter()
 
@@ -274,8 +275,27 @@ class OmniVisionApp:
             state = self._scheduler.update()
             output = self._render(frame, state)
 
+            # Trigger 2-second bottom-left notification toast whenever dimension switches
+            if state.current.slug != self._active_dimension_slug:
+                self._active_dimension_slug = state.current.slug
+                self._show_toast(state.current.name, duration=2.0)
+
+            now = time.perf_counter()
+            toast_remaining = max(0.0, self._toast_until - now)
+
             if self._show_ui:
                 output = self._draw_overlays(output, state)
+            elif toast_remaining > 0:
+                # Draw the bottom-left notification toast even when main UI is hidden
+                base = (output.shape[0] / 720.0) * self._config.display.ui_scale
+                self._hud._draw_toast(
+                    output,
+                    HudState(
+                        toast=self._toast,
+                        toast_remaining=toast_remaining,
+                    ),
+                    base,
+                )
 
             self._window.show(output)
             self._stats.frames += 1

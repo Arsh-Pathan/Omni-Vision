@@ -130,7 +130,7 @@ class DimensionConfig:
     #: Slugs to skip even when ``enabled`` is empty.
     disabled: tuple[str, ...] = ()
     #: Start in random mode rather than sequential loop.
-    random_order: bool = True
+    random_order: bool = False
     #: Slug to show first; ``None`` starts at the beginning of the order.
     start_with: str | None = None
     #: Per-dimension option overrides, keyed by slug.

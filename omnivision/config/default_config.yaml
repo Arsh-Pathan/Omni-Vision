@@ -34,7 +34,7 @@ display:
 
 dimensions:
   duration: 2.5                # seconds spent in each dimension (rapid mode)
-  random_order: true           # true = random dimension rotation order
+  random_order: false          # false = sequential loop, true = shuffle
   start_with: null             # e.g. "cyberpunk" to always boot into that one
 
   # Leave `enabled` empty to run every dimension that is discovered on disk.

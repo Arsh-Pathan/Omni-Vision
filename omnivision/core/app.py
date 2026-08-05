@@ -498,11 +498,11 @@ class OmniVisionApp:
             self._save_screenshot()
 
         elif command is Key.SPEED_UP:
-            new_dur = self._scheduler.adjust_speed(-0.3)
+            new_dur = self._scheduler.adjust_speed(-0.1)
             self._show_toast(f"SPEED: FASTER ({new_dur:.1f}s)")
 
         elif command is Key.SPEED_DOWN:
-            new_dur = self._scheduler.adjust_speed(0.4)
+            new_dur = self._scheduler.adjust_speed(0.1)
             self._show_toast(f"SPEED: SLOWER ({new_dur:.1f}s)")
 
         elif command is Key.SPEED_RESET:

@@ -41,6 +41,7 @@ class SpaceInvadersDimension(Dimension):
         category=DimensionCategory.DIGITAL,
         work_scale=0.75,
         tags=("game", "arcade", "space", "invaders", "retro"),
+        custom_duration=10.0,
     )
 
     def __init__(self, **kwargs: Any) -> None:

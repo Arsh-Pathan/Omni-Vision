@@ -187,6 +187,13 @@ class Scheduler:
     # Frame-by-frame update
     # ------------------------------------------------------------------ #
 
+    @property
+    def current_duration(self) -> float:
+        """Effective dwell duration for the currently active dimension."""
+        if self.current.meta.custom_duration is not None:
+            return self.current.meta.custom_duration
+        return self._dimension_duration
+
     def update(self) -> ScheduleState:
         """Advance the state machine and report what to draw.
 
@@ -195,7 +202,7 @@ class Scheduler:
         elapsed = self._clock.elapsed
 
         if self._phase is Phase.ACTIVE:
-            if elapsed >= self._dimension_duration:
+            if elapsed >= self.current_duration:
                 self._begin_switch()
             return self._snapshot(elapsed)
 
@@ -212,8 +219,9 @@ class Scheduler:
     def _snapshot(self, elapsed: float) -> ScheduleState:
         """Build the state object for the current instant."""
         if self._phase is Phase.ACTIVE:
-            progress = min(1.0, elapsed / self._dimension_duration)
-            remaining = max(0.0, self._dimension_duration - elapsed)
+            dur = self.current_duration
+            progress = min(1.0, elapsed / dur)
+            remaining = max(0.0, dur - elapsed)
         elif self._phase is Phase.ANNOUNCING:
             progress = (
                 min(1.0, elapsed / self._announce_duration)

@@ -23,6 +23,7 @@ class HandMagicDimension(Dimension):
         category=DimensionCategory.SURREAL,
         work_scale=0.75,
         tags=("hand", "magic", "interactive", "gesture", "plasma"),
+        custom_duration=10.0,
     )
 
     def __init__(self, **kwargs: Any) -> None:

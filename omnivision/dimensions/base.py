@@ -73,6 +73,7 @@ class DimensionMeta:
     work_scale: float = 1.0
     requires_models: tuple[str, ...] = ()
     tags: tuple[str, ...] = ()
+    custom_duration: float | None = None
 
     def __post_init__(self) -> None:
         if not self.slug or not self.slug.replace("_", "").isalnum():

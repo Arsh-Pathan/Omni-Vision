@@ -14,7 +14,7 @@
 
 camera:
   index: 0                     # 0 is the default/built-in webcam
-  resolution: 1280x720         # also accepts {width: 1280, height: 720} or [1280, 720]
+  resolution: 1920x1080        # Full HD 1080p high resolution
   target_fps: 30
   mirror: true                 # flip horizontally so it behaves like a real mirror
   backend: auto                # auto | dshow | msmf | v4l2 | avfoundation

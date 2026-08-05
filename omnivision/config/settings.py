@@ -40,8 +40,8 @@ class ConfigError(ValueError):
 class Resolution:
     """A frame size in pixels."""
 
-    width: int = 1280
-    height: int = 720
+    width: int = 1920
+    height: int = 1080
 
     def __post_init__(self) -> None:
         if self.width <= 0 or self.height <= 0:

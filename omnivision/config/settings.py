@@ -104,7 +104,7 @@ class TransitionConfig:
     """Cinematic transition settings."""
 
     #: Seconds a transition takes from start to finish.
-    duration: float = 0.8
+    duration: float = 0.4
     #: Seconds the "Entering... <Dimension>" card is shown before the wipe.
     announce_duration: float = 0.0
     #: Transition names to draw from; empty means "all registered transitions".
@@ -124,7 +124,7 @@ class DimensionConfig:
     """Which dimensions run, for how long, and in what order."""
 
     #: Seconds spent in a dimension before advancing.
-    duration: float = 4.0
+    duration: float = 2.5
     #: Dimension slugs to run; empty means "every discovered dimension".
     enabled: tuple[str, ...] = ()
     #: Slugs to skip even when ``enabled`` is empty.

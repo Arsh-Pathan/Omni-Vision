@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+import cv2
 import numpy as np
 
 from omnivision.utils.drawing import (
@@ -227,27 +228,90 @@ class HudRenderer:
             cursor += text_width + gap
 
     def _draw_toast(self, frame: Frame, state: HudState, base: float) -> None:
-        """Bottom-left transient dimension notification, fading out as it expires."""
+        """Modern, glassmorphic bottom-left notification card with smooth slide animation."""
+        import math
+
         height, width = frame.shape[:2]
         margin = int(24 * base)
-        scale = 0.65 * base
-        # Fade over the last half second so it does not blink out abruptly.
-        alpha = float(np.clip(state.toast_remaining / 0.5, 0.0, 1.0))
+        scale = 0.60 * base
+        meta_scale = 0.38 * base
 
-        metrics = measure_text(state.toast, scale, 2, FONT_BOLD)
-        panel_w = metrics.width + int(48 * base)
-        panel_h = int(44 * base)
+        # Lifetime total is 2.0s: slide in during first 0.3s, fade out during last 0.4s
+        life = state.toast_remaining
+        if life > 1.7:
+            slide = (2.0 - life) / 0.3  # 0 to 1
+        elif life < 0.4:
+            slide = life / 0.4  # 1 to 0
+        else:
+            slide = 1.0
+
+        alpha = float(np.clip(slide, 0.0, 1.0))
+        if alpha <= 0.01:
+            return
+
+        slide_offset = int((1.0 - alpha) * 20 * base)
+
+        title = state.toast or "DIMENSION"
+        title_metrics = measure_text(title, scale, 2, FONT_BOLD)
+        meta_metrics = measure_text("NOW ENTERING", meta_scale, 1, FONT)
+
+        content_w = max(title_metrics.width, meta_metrics.width)
+        dot_space = int(28 * base)
+        panel_w = content_w + dot_space + int(36 * base)
+        panel_h = int(52 * base)
+
         left = margin
-        top = height - margin - panel_h
+        top = height - margin - panel_h + slide_offset
 
+        # Glassmorphic dark rounded panel
         draw_panel(
-            frame, (left, top), (left + panel_w, top + panel_h),
-            alpha=0.65 * alpha, radius=int(10 * base), border_color=ACCENT, border_alpha=0.4 * alpha,
+            frame,
+            (left, top),
+            (left + panel_w, top + panel_h),
+            alpha=0.75 * alpha,
+            radius=int(14 * base),
+            border_color=ACCENT,
+            border_alpha=0.45 * alpha,
         )
+
+        # Left accent vertical indicator bar
+        bar_x = left + int(4 * base)
+        cv2.line(
+            frame,
+            (bar_x, top + int(10 * base)),
+            (bar_x, top + panel_h - int(10 * base)),
+            ACCENT,
+            int(3 * base),
+            cv2.LINE_AA,
+        )
+
+        # Pulsing active neon dot
+        pulse = 0.5 + 0.5 * math.sin(state.elapsed * 6.0)
+        draw_status_dot(
+            frame,
+            (left + int(22 * base), top + panel_h // 2),
+            color=SUCCESS,
+            radius=max(2, int(4 * base)),
+            pulse=pulse,
+        )
+
+        # Draw "NOW ENTERING" sub-label
+        text_x = left + int(36 * base)
         draw_text(
             frame,
-            state.toast,
-            (left + int(24 * base), top + panel_h // 2 + int(6 * base)),
+            "NOW ENTERING",
+            (text_x, top + int(20 * base)),
+            scale=meta_scale,
+            color=MUTED,
+            font=FONT,
+            alpha=alpha,
+        )
+
+        # Draw Dimension Name
+        draw_text(
+            frame,
+            title,
+            (text_x, top + int(40 * base)),
             scale=scale,
             color=WHITE,
             thickness=2,

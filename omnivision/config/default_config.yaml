@@ -14,7 +14,7 @@
 
 camera:
   index: 0                     # 0 is the default/built-in webcam
-  resolution: 1920x1080        # Full HD 1080p high resolution
+  resolution: 2560x1440        # 2K QHD 1440p ultra-high resolution
   target_fps: 30
   mirror: true                 # flip horizontally so it behaves like a real mirror
   backend: auto                # auto | dshow | msmf | v4l2 | avfoundation
@@ -33,7 +33,7 @@ display:
   fps_smoothing: 30            # rolling window, in frames
 
 dimensions:
-  duration: 2.5                # seconds spent in each dimension (rapid mode)
+  duration: 1.2                # seconds spent in each dimension (ultra-rapid mode)
   random_order: false          # false = sequential loop, true = shuffle
   start_with: null             # e.g. "cyberpunk" to always boot into that one
 
@@ -58,7 +58,7 @@ dimensions:
       glow_strength: 0.55
 
 transition:
-  duration: 0.4                # seconds for the rapid cinematic wipe
+  duration: 0.2                # seconds for the instant cinematic wipe
   announce_duration: 0.0       # 0 = disable "Entering..." announcement card
   random_order: true
 

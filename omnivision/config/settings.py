@@ -40,8 +40,8 @@ class ConfigError(ValueError):
 class Resolution:
     """A frame size in pixels."""
 
-    width: int = 1920
-    height: int = 1080
+    width: int = 2560
+    height: int = 1440
 
     def __post_init__(self) -> None:
         if self.width <= 0 or self.height <= 0:
@@ -104,7 +104,7 @@ class TransitionConfig:
     """Cinematic transition settings."""
 
     #: Seconds a transition takes from start to finish.
-    duration: float = 0.4
+    duration: float = 0.2
     #: Seconds the "Entering... <Dimension>" card is shown before the wipe.
     announce_duration: float = 0.0
     #: Transition names to draw from; empty means "all registered transitions".
@@ -124,7 +124,7 @@ class DimensionConfig:
     """Which dimensions run, for how long, and in what order."""
 
     #: Seconds spent in a dimension before advancing.
-    duration: float = 2.5
+    duration: float = 1.2
     #: Dimension slugs to run; empty means "every discovered dimension".
     enabled: tuple[str, ...] = ()
     #: Slugs to skip even when ``enabled`` is empty.

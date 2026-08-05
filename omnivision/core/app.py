@@ -338,6 +338,10 @@ class OmniVisionApp:
                 (max(1, int(width * scale)), max(1, int(height * scale))),
                 interpolation=cv2.INTER_AREA,
             )
+        else:
+            target_w, target_h = self._config.camera.resolution.as_tuple
+            if frame.shape[1] < target_w or frame.shape[0] < target_h:
+                frame = cv2.resize(frame, (target_w, target_h), interpolation=cv2.INTER_CUBIC)
 
         self._last_good = frame
         return frame
